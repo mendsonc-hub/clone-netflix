@@ -1,0 +1,482 @@
+/* Netflix-inspired styling */
+:root {
+    --bg: #141414;
+    --surface: #1f1f1f;
+    --text: #e5e5e5;
+    --accent: #ff0000;
+}
+
+html.light-mode {
+    --bg: #f5f5f5;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --accent: #e50914;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    width: 100%;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    min-height: 100vh;
+}
+
+main {
+    width: min(100%, 960px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main {
+    width: min(100%, 960px);
+}
+
+main h1 {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin: 0 0 1.25rem;
+    color: #fff;
+}
+
+.profiles {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: linear-gradient(180deg, rgba(20,20,20,0.95), rgba(16,16,16,0.95));
+    border: 1px solid #2a2a2a;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    list-style: none;
+    margin: 0;
+}
+
+.profile {
+    background-color: #161616;
+    border: 1px solid #333;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    text-align: center;
+    width: 170px;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    list-style: none;
+}
+
+.profile a {
+    display: block;
+    text-decoration: none;
+    height: 100%;
+}
+
+.profile:hover,
+.profile:focus-within {
+    border-color: var(--accent);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(229, 9, 20, 0.22);
+}
+
+.profile figure {
+    margin: 0;
+    padding: 1rem;
+}
+
+.profile img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2a2a2a;
+    margin-bottom: 0.6rem;
+}
+
+.profile figcaption {
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* ============================================
+   BOTÃO DE ALTERNÂNCIA DE TEMA
+   ============================================ */
+.theme-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 2px solid var(--accent);
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(255, 0, 0, 0.3);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-icon {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
+}
+
+html.light-mode .theme-toggle {
+    background-color: #ffffff;
+    border-color: #e50914;
+}
+
+html.light-mode .theme-icon::before {
+    content: "☀️";
+}
+
+/* Ajustes para o light mode */
+html.light-mode .profiles {
+    background: linear-gradient(180deg, rgba(245,245,245,0.95), rgba(255,255,255,0.95));
+    border-color: #ddd;
+}
+
+html.light-mode .profile {
+    background-color: #ffffff;
+    border-color: #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+html.light-mode .profile:hover,
+html.light-mode .profile:focus-within {
+    border-color: #e50914;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), 0 0 0 2px rgba(229, 9, 20, 0.1);
+}
+
+html.light-mode main h1 {
+    color: #000;
+}
+
+html.light-mode .profile figcaption {
+    color: #1a1a1a;
+}
+
+html.light-mode .profile img {
+    border-color: #ddd;
+}
+
+/* Efeito ripple para o botão de toggle */
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 0, 0, 0.5);
+    transform: scale(0);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+/* ============================================
+   RESPONSIVIDADE - MOBILE SMALL (até 340px)
+   ============================================ */
+@media (max-width: 340px) {
+    body {
+        padding: 0.75rem;
+        min-height: 100vh;
+    }
+
+    .theme-toggle {
+        top: 1rem;
+        right: 1rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    main h1 {
+        font-size: clamp(1.4rem, 3vw, 1.8rem);
+        margin: 0 0 1rem;
+    }
+
+    .profiles {
+        gap: 0.5rem;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+    }
+
+    .profile {
+        width: 120px;
+    }
+
+    .profile figure {
+        padding: 0.75rem;
+    }
+
+    .profile img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0.4rem;
+    }
+
+    .profile figcaption {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVIDADE - MOBILE (341px - 640px)
+   ============================================ */
+@media (min-width: 341px) and (max-width: 640px) {
+    body {
+        padding: 1rem;
+    }
+
+    .theme-toggle {
+        top: 1.2rem;
+        right: 1.2rem;
+        width: 46px;
+        height: 46px;
+        font-size: 1.3rem;
+    }
+
+    main h1 {
+        font-size: clamp(1.5rem, 3.5vw, 2rem);
+        margin: 0 0 1.25rem;
+    }
+
+    .profiles {
+        gap: 0.75rem;
+        padding: 1rem;
+        border-radius: 0.6rem;
+    }
+
+    .profile {
+        width: 130px;
+    }
+
+    .profile figure {
+        padding: 0.75rem;
+    }
+
+    .profile img {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile figcaption {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .profile:hover,
+    .profile:focus-within {
+        transform: translateY(-2px) scale(1.05);
+    }
+}
+
+/* ============================================
+   RESPONSIVIDADE - TABLET (641px - 1024px)
+   ============================================ */
+@media (min-width: 641px) and (max-width: 1024px) {
+    body {
+        padding: 1.25rem;
+    }
+
+    .theme-toggle {
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    main h1 {
+        font-size: clamp(1.8rem, 4vw, 2.2rem);
+        margin: 0 0 1.5rem;
+    }
+
+    .profiles {
+        gap: 1.2rem;
+        padding: 1.25rem;
+        border-radius: 0.7rem;
+    }
+
+    .profile {
+        width: 150px;
+    }
+
+    .profile figure {
+        padding: 0.9rem;
+    }
+
+    .profile img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0.6rem;
+    }
+
+    .profile figcaption {
+        font-size: 0.95rem;
+    }
+
+    .profile:hover,
+    .profile:focus-within {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(229, 9, 20, 0.25);
+    }
+}
+
+/* ============================================
+   RESPONSIVIDADE - DESKTOP (acima de 1025px)
+   ============================================ */
+@media (min-width: 1025px) {
+    body {
+        padding: 1.5rem;
+    }
+
+    main h1 {
+        font-size: clamp(2rem, 4vw, 2.4rem);
+        margin: 0 0 1.5rem;
+    }
+
+    .profiles {
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .profile {
+        width: 170px;
+    }
+
+    .profile figure {
+        padding: 1rem;
+    }
+
+    .profile img {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 0.6rem;
+    }
+
+    .profile figcaption {
+        font-size: 1rem;
+    }
+
+    .profile:hover,
+    .profile:focus-within {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(229, 9, 20, 0.22);
+    }
+}
+
+/* ============================================
+   RESPONSIVIDADE - ORIENTAÇÃO LANDSCAPE
+   ============================================ */
+@media (orientation: landscape) and (max-height: 600px) {
+    body {
+        min-height: auto;
+        padding: 0.75rem;
+    }
+
+    .theme-toggle {
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    main h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .profiles {
+        gap: 1rem;
+        padding: 0.75rem;
+    }
+
+    .profile {
+        width: 130px;
+    }
+
+    .profile img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* ============================================
+   OTIMIZAÇÕES ADICIONAIS
+   ============================================ */
+
+/* Reduz o tamanho da fonte em telas muito grandes */
+@media (min-width: 1920px) {
+    main {
+        width: min(100%, 1200px);
+    }
+
+    .theme-toggle {
+        width: 56px;
+        height: 56px;
+        font-size: 1.8rem;
+    }
+
+    main h1 {
+        font-size: 2.8rem;
+    }
+
+    .profile {
+        width: 200px;
+    }
+
+    .profile img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile figcaption {
+        font-size: 1.1rem;
+    }
+}
+
+/* Suporte para dispositivos com tela de alta densidade (retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .profile img {
+        border: 3px solid #2a2a2a;
+    }
+}
